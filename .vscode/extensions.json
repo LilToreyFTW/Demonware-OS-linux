@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "ms-vscode.cpptools",
+        "ms-vscode.makefile-tools",
+        "ms-vscode.cmake-tools",
+        "vadimcn.vscode-lldb",
+        "webfreak.debug",
+        "ms-vscode.hexeditor",
+        "redhat.vscode-xml",
+        "ms-vscode.live-server",
+        "ms-vscode.cpptools-extension-pack"
+    ]
+}

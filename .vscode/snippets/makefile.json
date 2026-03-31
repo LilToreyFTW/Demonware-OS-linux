@@ -1,0 +1,116 @@
+{
+    "Makefile Template": {
+        "prefix": "makefile",
+        "body": [
+            "# ${1:Project Name} Makefile",
+            "",
+            "# Compiler and tools",
+            "CC = x86_64-linux-gnu-gcc",
+            "LD = x86_64-linux-gnu-ld",
+            "OBJCOPY = x86_64-linux-gnu-objcopy",
+            "NASM = nasm",
+            "",
+            "# Directories",
+            "SRCDIR = src",
+            "INCDIR = include",
+            "BUILDDIR = build",
+            "",
+            "# Flags",
+            "CFLAGS = -m64 -ffreestanding -fno-stack-protector -fno-pic -O2",
+            "CFLAGS += -Wall -Wextra -Werror",
+            "CFLAGS += -I$(INCDIR)",
+            "LDFLAGS = -m elf_x86_64 -nostdlib -static",
+            "NASMFLAGS = -f elf64",
+            "",
+            "# Source files",
+            "SOURCES = $(wildcard $(SRCDIR)/*.c)",
+            "OBJECTS = $(SOURCES:$(SRCDIR)/%.c=$(BUILDDIR)/%.o)",
+            "",
+            "# Targets",
+            "TARGET = $(BUILDDIR)/kernel.elf",
+            "ISO = $(BUILDDIR)/demonware-os.iso",
+            "",
+            ".PHONY: all clean iso run debug",
+            "",
+            "all: $(TARGET)",
+            "",
+            "$(TARGET): $(OBJECTS)",
+            "\t$(LD) $(LDFLAGS) -o $@ $^",
+            "",
+            "$(BUILDDIR)/%.o: $(SRCDIR)/%.c | $(BUILDDIR)",
+            "\t$(CC) $(CFLAGS) -c $< -o $@",
+            "",
+            "$(BUILDDIR):",
+            "\tmkdir -p $(BUILDDIR)",
+            "",
+            "iso: $(ISO)",
+            "",
+            "$(ISO): $(TARGET)",
+            "\tmkdir -p $(BUILDDIR)/iso/boot/grub",
+            "\tcp $(TARGET) $(BUILDDIR)/iso/boot/",
+            "\techo 'set timeout=0' > $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\techo 'set default=0' >> $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\techo 'menuentry \"Demonware-OS\" {' >> $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\techo '    multiboot2 /boot/kernel.elf' >> $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\techo '    boot' >> $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\techo '}' >> $(BUILDDIR)/iso/boot/grub/grub.cfg",
+            "\tgrub-mkrescue -o $(ISO) $(BUILDDIR)/iso 2>/dev/null",
+            "",
+            "run: $(TARGET)",
+            "\tqemu-system-x86_64 -kernel $(TARGET) -m 512M",
+            "",
+            "debug: $(TARGET)",
+            "\tqemu-system-x86_64 -kernel $(TARGET) -m 512M -s -S",
+            "",
+            "clean:",
+            "\trm -rf $(BUILDDIR)",
+            "$0"
+        ],
+        "description": "Complete Makefile for kernel development"
+    },
+    "Build Rule": {
+        "prefix": "rule",
+        "body": [
+            "$(BUILDDIR)/${1:file}.o: $(SRCDIR)/${1:file}.c | $(BUILDDIR)",
+            "\t$(CC) $(CFLAGS) -c $< -o $@"
+        ],
+        "description": "Makefile build rule"
+    },
+    "Phony Target": {
+        "prefix": "phony",
+        "body": [
+            ".PHONY: ${1:target}",
+            "",
+            "${1:target}:",
+            "\t${2:command}"
+        ],
+        "description": "Phony target in Makefile"
+    },
+    "Variable Definition": {
+        "prefix": "var",
+        "body": [
+            "${1:VAR} = ${2:value}"
+        ],
+        "description": "Define Makefile variable"
+    },
+    "Conditional": {
+        "prefix": "ifeq",
+        "body": [
+            "ifeq (${$1:variable}, ${2:value})",
+            "\t${3:commands}",
+            "else",
+            "\t${4:commands}",
+            "endif"
+        ],
+        "description": "Conditional in Makefile"
+    },
+    "Function": {
+        "prefix": "func",
+        "body": [
+            "define ${1:function_name}",
+            "\t${2:commands}",
+            "endef"
+        ],
+        "description": "Define Makefile function"
+    }
+}

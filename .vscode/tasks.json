@@ -1,0 +1,123 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Demonware-OS (Debug)",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean", "all"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": {
+                "pattern": [
+                    {
+                        "regexp": "^(.*):(\\d+):\\s+(error|warning):\\s+(.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "severity": 3,
+                        "message": 4
+                    }
+                ],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "^make.*",
+                    "endsPattern": "^.*finished.*"
+                }
+            },
+            "detail": "Clean and build Demonware-OS kernel with debug symbols"
+        },
+        {
+            "label": "Build ISO Image",
+            "type": "shell",
+            "command": "make",
+            "args": ["iso"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": {
+                "pattern": [
+                    {
+                        "regexp": "^(.*):(\\d+):\\s+(error|warning):\\s+(.*)$",
+                        "file": 1,
+                        "line": 2,
+                        "severity": 3,
+                        "message": 4
+                    }
+                ]
+            },
+            "detail": "Create bootable ISO image of Demonware-OS"
+        },
+        {
+            "label": "Run in QEMU",
+            "type": "shell",
+            "command": "make",
+            "args": ["run"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated"
+            },
+            "dependsOn": "Build Demonware-OS (Debug)",
+            "detail": "Run Demonware-OS in QEMU emulator"
+        },
+        {
+            "label": "Debug with QEMU",
+            "type": "shell",
+            "command": "make",
+            "args": ["debug"],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "dedicated"
+            },
+            "dependsOn": "Build Demonware-OS (Debug)",
+            "detail": "Start QEMU with GDB server for debugging"
+        },
+        {
+            "label": "Clean Build",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Clean all build artifacts"
+        },
+        {
+            "label": "Install Dependencies",
+            "type": "shell",
+            "command": "sudo",
+            "args": ["apt-get", "install", "gcc-multilib", "nasm", "qemu-system-x86", "grub-pc-bin", "mtools"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Install required build dependencies"
+        }
+    ]
+}

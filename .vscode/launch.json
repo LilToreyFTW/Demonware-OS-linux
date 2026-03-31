@@ -1,0 +1,91 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Demonware-OS (QEMU)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/kernel.elf",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Connect to QEMU GDB server",
+                    "text": "target remote localhost:1234",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Load kernel symbols",
+                    "text": "file ${workspaceFolder}/build/kernel.elf",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set architecture to x86-64",
+                    "text": "set architecture i386:x86-64",
+                    "ignoreFailures": false
+                }
+            ],
+            "preLaunchTask": "Debug with QEMU",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "localhost:1234",
+            "customLaunchSetupCommands": [
+                {
+                    "text": "target remote localhost:1234"
+                }
+            ],
+            "logging": {
+                "engineLogging": true
+            }
+        },
+        {
+            "name": "Run Demonware-OS (QEMU)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "make",
+            "args": ["run"],
+            "cwd": "${workspaceFolder}",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "dependsOn": "Build Demonware-OS (Debug)"
+        },
+        {
+            "name": "Attach to QEMU GDB",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "${workspaceFolder}/build/kernel.elf",
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Connect to QEMU GDB server",
+                    "text": "target remote localhost:1234",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Load kernel symbols",
+                    "text": "file ${workspaceFolder}/build/kernel.elf",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set architecture to x86-64",
+                    "text": "set architecture i386:x86-64",
+                    "ignoreFailures": false
+                }
+            ],
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "localhost:1234"
+        }
+    ]
+}

@@ -1,0 +1,126 @@
+{
+    "Kernel Header Guard": {
+        "prefix": "guard",
+        "body": [
+            "#ifndef ${1:FILENAME}_H",
+            "#define ${1:FILENAME}_H",
+            "",
+            "#include \"types.h\"",
+            "",
+            "$0",
+            "",
+            "#endif // ${1:FILENAME}_H"
+        ],
+        "description": "Create header guard for kernel headers"
+    },
+    "Kernel Function": {
+        "prefix": "kfunc",
+        "body": [
+            "// ${1:Function description}",
+            "${2:return_type} ${3:function_name}(${4:parameters}) {",
+            "    // TODO: Implement ${3:function_name}",
+            "    $0",
+            "    return ${5:0};",
+            "}"
+        ],
+        "description": "Create kernel function"
+    },
+    "VGA Print": {
+        "prefix": "vga",
+        "body": [
+            "vga_print_at(\"${1:message}\", ${2:x}, ${3:y});"
+        ],
+        "description": "Print to VGA text mode"
+    },
+    "Memory Allocation": {
+        "prefix": "malloc",
+        "body": [
+            "// Allocate memory for ${1:purpose}",
+            "${2:type}* ${3:ptr} = (${2:type}*)malloc(sizeof(${2:type}));",
+            "if (!${3:ptr}) {",
+            "    // Memory allocation failed",
+            "    return ${4:NULL};",
+            "}",
+            "$0"
+        ],
+        "description": "Allocate and check memory"
+    },
+    "Interrupt Handler": {
+        "prefix": "irq",
+        "body": [
+            "// ${1:Interrupt name} handler",
+            "void irq_${2:number}(void) {",
+            "    // Handle ${1:Interrupt name}",
+            "    $0",
+            "    ",
+            "    // Send End of Interrupt signal",
+            "    outb(0x20, 0x20);",
+            "}"
+        ],
+        "description": "Create interrupt handler"
+    },
+    "Port I/O": {
+        "prefix": "port",
+        "body": [
+            "// ${1:Read/Write} port ${2:0x3F8}",
+            "${3:unsigned char} ${4:value} = ${5:inb/outb}(${2:0x3F8});"
+        ],
+        "description": "Port I/O operation"
+    },
+    "Process Structure": {
+        "prefix": "process",
+        "body": [
+            "typedef struct {",
+            "    uint32_t pid;",
+            "    uint32_t ppid;",
+            "    char name[64];",
+            "    uint32_t* stack;",
+            "    uint32_t stack_pointer;",
+            "    uint8_t state;",
+            "    uint32_t priority;",
+            "    uint64_t cpu_time;",
+            "    $0",
+            "} ${1:process_t};"
+        ],
+        "description": "Define process structure"
+    },
+    "System Call": {
+        "prefix": "syscall",
+        "body": [
+            "// ${1:System call name}",
+            "uint32_t syscall_${2:name}(${3:parameters}) {",
+            "    // Validate parameters",
+            "    $0",
+            "    ",
+            "    // Execute system call",
+            "    return ${4:result};",
+            "}"
+        ],
+        "description": "Create system call"
+    },
+    "Driver Init": {
+        "prefix": "driver",
+        "body": [
+            "// ${1:Device name} driver initialization",
+            "uint8_t ${2:device}_init(void) {",
+            "    // Check if device exists",
+            "    $0",
+            "    ",
+            "    // Initialize device",
+            "    ",
+            "    // Register driver",
+            "    return 1; // Success",
+            "}"
+        ],
+        "description": "Initialize device driver"
+    },
+    "Debug Print": {
+        "prefix": "debug",
+        "body": [
+            "#ifdef DEBUG",
+            "    vga_print_at(\"[DEBUG] ${1:message}\", 0, 24);",
+            "#endif"
+        ],
+        "description": "Debug print with conditional compilation"
+    }
+}
